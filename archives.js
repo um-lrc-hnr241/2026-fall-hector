@@ -4,6 +4,17 @@
 
   const nodes = Array.from(interfacePanel.querySelectorAll(".build-node"));
   const indicators = Array.from(document.querySelectorAll("[data-indicator]"));
+  const selectedConnection = interfacePanel.querySelector(".neural-selected-connection");
+  const connectionEndpoints = {
+    1: "18 28",
+    2: "38 10",
+    3: "62 10",
+    4: "82 28",
+    5: "90 52",
+    6: "72 88",
+    7: "28 88",
+    8: "10 52"
+  };
   const progress = document.getElementById("build-progress");
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
@@ -19,6 +30,7 @@
 
     currentBuild = number;
     explored.add(number);
+    selectedConnection.setAttribute("d", `M50 50 L${connectionEndpoints[number]}`);
     nodes.forEach((item) => {
       const selected = item === node;
       item.classList.toggle("is-selected", selected);
