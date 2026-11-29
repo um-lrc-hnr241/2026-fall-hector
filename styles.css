@@ -1458,6 +1458,7 @@ video {
   background: #102128;
   box-shadow: 0 0 0.85rem rgba(83, 196, 205, 0.24);
   cursor: pointer;
+  transform: translate(-50%, -50%);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
