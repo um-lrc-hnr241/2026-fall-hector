@@ -5,11 +5,13 @@
   const nodes = Array.from(interfacePanel.querySelectorAll(".build-node"));
   const indicators = Array.from(document.querySelectorAll("[data-indicator]"));
   const selectedConnection = interfacePanel.querySelector(".neural-selected-connection");
+  const center = { x: 50, y: 50 };
+  const radius = 38;
   const connectionEndpoints = {};
   const nodeCoordinates = nodes.map((node, index) => {
     const angle = (-90 + index * 45) * (Math.PI / 180);
-    const x = 50 + 40 * Math.cos(angle);
-    const y = 50 + 40 * Math.sin(angle);
+    const x = center.x + radius * Math.cos(angle);
+    const y = center.y + radius * Math.sin(angle);
     node.style.left = `${x}%`;
     node.style.top = `${y}%`;
     connectionEndpoints[index + 1] = `${x.toFixed(3)} ${y.toFixed(3)}`;
@@ -23,7 +25,7 @@
     "d",
     `M${nodeCoordinates.join(" L")} Z`
   );
-  selectedConnection.setAttribute("d", `M50 50 L${connectionEndpoints[1]}`);
+  selectedConnection.setAttribute("d", `M${center.x} ${center.y} L${connectionEndpoints[1]}`);
   const progress = document.getElementById("build-progress");
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
@@ -39,7 +41,7 @@
 
     currentBuild = number;
     explored.add(number);
-    selectedConnection.setAttribute("d", `M50 50 L${connectionEndpoints[number]}`);
+    selectedConnection.setAttribute("d", `M${center.x} ${center.y} L${connectionEndpoints[number]}`);
     nodes.forEach((item) => {
       const selected = item === node;
       item.classList.toggle("is-selected", selected);
