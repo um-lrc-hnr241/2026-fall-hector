@@ -1219,10 +1219,7 @@ video {
   padding-top: clamp(1rem, 2vw, 2rem);
   padding-bottom: 1rem;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 53% 48%, rgba(36, 105, 112, 0.16), transparent 34rem),
-    linear-gradient(135deg, rgba(11, 20, 25, 0.78) 0%, rgba(16, 33, 40, 0.74) 52%, rgba(11, 20, 25, 0.82) 100%),
-    url("images/6_-_Laboratory") center center / cover no-repeat;
+  background-color: #0B1419;
 }
 
 .archives-page::before {
@@ -1230,6 +1227,19 @@ video {
   inset: 0;
   border-top: 1px solid rgba(157, 191, 190, 0.25);
   background: repeating-linear-gradient(0deg, transparent 0 79px, rgba(157, 191, 190, 0.035) 80px);
+  content: "";
+  pointer-events: none;
+}
+
+.archives-page::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 53% 48%, rgba(36, 105, 112, 0.16), transparent 34rem),
+    linear-gradient(135deg, rgba(11, 20, 25, 0.78) 0%, rgba(16, 33, 40, 0.74) 52%, rgba(11, 20, 25, 0.82) 100%),
+    url("images/6_-_Laboratory") center center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
   content: "";
   pointer-events: none;
 }
@@ -2030,6 +2040,10 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+.archives-page + .site-footer {
+  border-top: 0;
 }
 
 .archives-page + .site-footer + .music-widget {
