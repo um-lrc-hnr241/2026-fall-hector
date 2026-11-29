@@ -2040,3 +2040,66 @@ html {
 .charles-reading-page main {
   max-width: 1200px;
 }
+
+/* Cinematic hero for The Hosts page */
+.hosts-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  min-height: 320px;
+  margin: 0 0 2rem calc(50% - 50vw);
+  padding: 2.5rem clamp(1.5rem, 7vw, 5rem);
+  overflow: hidden;
+  border-top: 1px solid rgba(157, 191, 190, 0.35);
+  border-bottom: 1px solid rgba(157, 191, 190, 0.55);
+  background-image: linear-gradient(90deg, rgba(7, 19, 25, 0.96) 0%, rgba(9, 27, 34, 0.88) 42%, rgba(9, 27, 34, 0.42) 100%), linear-gradient(0deg, #0B1419 0%, transparent 24%), url("images/6_-_Laboratory1");
+  background-position: center;
+  background-size: cover;
+}
+
+.hosts-hero-copy {
+  position: relative;
+  width: min(100%, 48rem);
+  padding-left: 1.25rem;
+  border-left: 2px solid #67D5D1;
+}
+
+.hosts-hero .eyebrow {
+  margin: 0 0 0.6rem;
+  color: #9DBFBE;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+
+.hosts-hero h1 {
+  margin: 0;
+  color: #F6F3EA;
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  letter-spacing: 0.04em;
+}
+
+.hosts-subtitle {
+  margin: 0.45rem 0 0.75rem;
+  color: #9FE7E3;
+  font-family: Michroma, "Arial Narrow", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+.hosts-description {
+  max-width: 42rem;
+  margin: 0;
+  color: #F6F3EA;
+}
+
+@media (max-width: 40rem) {
+  .hosts-hero {
+    min-height: 320px;
+    padding: 2rem 1.25rem;
+    background-position: 60% center;
+  }
+
+  .hosts-hero-copy {
+    padding-left: 1rem;
+  }
+}
