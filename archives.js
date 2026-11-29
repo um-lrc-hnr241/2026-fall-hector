@@ -5,16 +5,25 @@
   const nodes = Array.from(interfacePanel.querySelectorAll(".build-node"));
   const indicators = Array.from(document.querySelectorAll("[data-indicator]"));
   const selectedConnection = interfacePanel.querySelector(".neural-selected-connection");
-  const connectionEndpoints = {
-    1: "18 28",
-    2: "38 10",
-    3: "62 10",
-    4: "82 28",
-    5: "90 52",
-    6: "72 88",
-    7: "28 88",
-    8: "10 52"
-  };
+  const connectionEndpoints = {};
+  const nodeCoordinates = nodes.map((node, index) => {
+    const angle = (-90 + index * 45) * (Math.PI / 180);
+    const x = 50 + 40 * Math.cos(angle);
+    const y = 50 + 40 * Math.sin(angle);
+    node.style.left = `${x}%`;
+    node.style.top = `${y}%`;
+    connectionEndpoints[index + 1] = `${x.toFixed(3)} ${y.toFixed(3)}`;
+    return connectionEndpoints[index + 1];
+  });
+  interfacePanel.querySelector(".neural-spokes").setAttribute(
+    "d",
+    nodeCoordinates.map((point) => `M50 50 L${point}`).join(" ")
+  );
+  interfacePanel.querySelector(".neural-pathway").setAttribute(
+    "d",
+    `M${nodeCoordinates.join(" L")} Z`
+  );
+  selectedConnection.setAttribute("d", `M50 50 L${connectionEndpoints[1]}`);
   const progress = document.getElementById("build-progress");
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
