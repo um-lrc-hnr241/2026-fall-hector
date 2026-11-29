@@ -1482,15 +1482,6 @@ video {
   white-space: nowrap;
 }
 
-.build-node:nth-child(1) { top: 28%; left: 18%; transform: translate(-50%, -50%); }
-.build-node:nth-child(2) { top: 10%; left: 38%; transform: translate(-50%, -50%); }
-.build-node:nth-child(3) { top: 10%; left: 62%; transform: translate(-50%, -50%); }
-.build-node:nth-child(4) { top: 28%; left: 82%; transform: translate(-50%, -50%); }
-.build-node:nth-child(5) { top: 52%; left: 90%; transform: translate(-50%, -50%); }
-.build-node:nth-child(6) { top: 88%; left: 72%; transform: translate(-50%, -50%); }
-.build-node:nth-child(7) { top: 88%; left: 28%; transform: translate(-50%, -50%); }
-.build-node:nth-child(8) { top: 52%; left: 10%; transform: translate(-50%, -50%); }
-
 .build-node:hover,
 .build-node.is-selected {
   z-index: 2;
