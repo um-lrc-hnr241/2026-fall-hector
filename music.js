@@ -7,7 +7,7 @@
     saved = {};
   }
 
-  const audio = new Audio("/westworld-theme.mp3");
+  const audio = new Audio(new URL("audio/westworld-theme.mp3", document.currentScript.src));
   audio.loop = true;
   audio.preload = "metadata";
   audio.volume = 0.25;
