@@ -2118,3 +2118,109 @@ html {
     padding-left: 1rem;
   }
 }
+
+/* Global HTML5 theme audio controls */
+.music-widget {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.85rem;
+  color: var(--text);
+  border: 1px solid var(--muted);
+  background: rgba(11, 20, 25, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45);
+}
+
+.music-widget .audio-visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2rem;
+}
+
+.audio-visualizer span {
+  display: block;
+  width: 0.3rem;
+  height: 0.5rem;
+  background: #67D5D1;
+  box-shadow: 0 0 0.6rem rgba(103, 213, 209, 0.65);
+}
+
+.audio-visualizer.is-playing span {
+  animation: music-bar 700ms ease-in-out infinite alternate;
+}
+
+.audio-visualizer.is-playing span:nth-child(2),
+.audio-visualizer.is-playing span:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.audio-visualizer.is-playing span:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@keyframes music-bar {
+  from { height: 0.45rem; }
+  to { height: 1.65rem; }
+}
+
+.music-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.music-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.music-widget .music-toggle {
+  width: auto;
+  min-width: 6rem;
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  color: var(--text);
+  background: var(--accent);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: none;
+  font: 700 0.78rem Michroma, Roboto, sans-serif;
+}
+
+.music-widget .music-toggle:hover {
+  color: var(--background);
+  background: var(--muted);
+  transform: none;
+}
+
+.music-widget .music-toggle:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.theme-audio-player .audio-visualizer {
+  justify-content: flex-start;
+  min-height: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-visualizer.is-playing span {
+    animation: none;
+    height: 0.8rem;
+  }
+}
