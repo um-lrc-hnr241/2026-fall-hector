@@ -2254,3 +2254,54 @@ html {
     height: 0.8rem;
   }
 }
+
+/* Seamless navigation and hero treatment for The Hosts page */
+body.archive-page {
+  background-color: #0B1419;
+  background-image:
+    linear-gradient(90deg, rgba(7, 19, 25, 0.94) 0%, rgba(9, 27, 34, 0.82) 48%, rgba(9, 27, 34, 0.5) 100%),
+    url("images/6_-_Laboratory1");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% 460px;
+}
+
+.archive-page .site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.archive-page .hosts-hero {
+  margin-bottom: 0;
+  border-top: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.archive-page .hosts-hero::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8rem;
+  content: "";
+  background: linear-gradient(to bottom, transparent 0%, #0B1419 100%);
+  pointer-events: none;
+}
+
+.archive-page .hosts-hero-copy {
+  z-index: 1;
+}
+
+.archive-page main > section[aria-labelledby="members-heading"] {
+  margin-top: 0.5rem;
+}
+
+.archive-page main > section[aria-labelledby="members-heading"] > h2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.archive-page main > section[aria-labelledby="members-heading"] .member-list {
+  margin-top: 0.75rem;
+}
