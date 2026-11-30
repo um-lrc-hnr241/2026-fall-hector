@@ -2315,13 +2315,25 @@ html {
 
 /* Seamless navigation and hero treatment for The Hosts page */
 body.archive-page {
+  position: relative;
+  isolation: isolate;
   background-color: #0B1419;
+}
+
+body.archive-page::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 460px;
   background-image:
     linear-gradient(90deg, rgba(7, 19, 25, 0.94) 0%, rgba(9, 27, 34, 0.82) 48%, rgba(9, 27, 34, 0.5) 100%),
+    linear-gradient(to bottom, transparent 40%, rgba(11, 20, 25, 0.55) 72%, #0B1419 100%),
     url("images/6_-_Laboratory1");
-  background-position: center top;
+  background-position: center 35%;
   background-repeat: no-repeat;
-  background-size: 100% 460px;
+  background-size: cover;
+  content: "";
+  pointer-events: none;
 }
 
 .archive-page .site-header {
