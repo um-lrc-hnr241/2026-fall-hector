@@ -1747,13 +1747,13 @@ video {
 .larmore-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  gap: clamp(1rem, 2vw, 1.75rem);
   width: 100%;
   max-width: 1100px;
   margin: 0 auto 1rem;
-  padding: clamp(0.75rem, 1.5vw, 1.15rem);
+  padding: 0.75rem;
   overflow: hidden;
   border: 1px solid rgba(157, 191, 190, 0.55);
   background: radial-gradient(ellipse at 12% 50%, rgba(41, 100, 108, 0.2), transparent 48%), linear-gradient(135deg, #18313A, #0B1419 72%);
@@ -1786,7 +1786,7 @@ video {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 260px;
+  max-height: none;
   object-fit: contain;
   clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
 }
@@ -1806,9 +1806,9 @@ video {
 .larmore-hero-copy h1 {
   margin: 0;
   color: var(--text);
-  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  font-size: clamp(1rem, 3vw, 2.65rem);
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .larmore-subtitle {
@@ -1859,9 +1859,18 @@ video {
   letter-spacing: 0.08em;
 }
 
+.larmore-topic-link::after {
+  content: "→";
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: var(--muted);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.25rem;
+}
+
 .larmore-topic-link:hover,
 .larmore-topic-link:focus-visible {
-  border-color: var(--text);
+  border-color: #67D5D1;
   background: #244651;
   transform: translateY(-3px);
 }
@@ -1936,7 +1945,7 @@ html {
 }
 
 .larmore-reading-article p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
 }
 
 .larmore-reading-article > section + section,
@@ -1953,10 +1962,12 @@ html {
 
 .larmore-reading-article h2 {
   margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 .larmore-reading-article h3 {
   margin-top: 0;
+  margin-bottom: 0.9rem;
   scroll-margin-top: 1.5rem;
 }
 
@@ -1994,7 +2005,7 @@ html {
 .larmore-page-nav a {
   display: block;
   padding: 0.45rem 0.6rem;
-  border-left: 3px solid transparent;
+  border-left: 2px solid transparent;
   color: var(--text);
   font-size: 0.95rem;
   line-height: 1.4;
