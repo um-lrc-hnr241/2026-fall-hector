@@ -174,6 +174,138 @@
         transition: none;
       }
     }
+
+    /* Full-bleed laboratory atmosphere, layered beneath the existing archive. */
+    main.archives-page {
+      position: relative;
+      isolation: isolate;
+      background: #0b1419;
+    }
+
+    main.archives-page::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto 0 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background-image:
+        linear-gradient(to bottom, rgba(7, 19, 25, 0.67) 0%, rgba(7, 19, 25, 0.72) 58%, #0b1419 100%),
+        radial-gradient(ellipse at 50% 43%, rgba(95, 207, 214, 0.22), transparent 39%),
+        url("images/6_-_Laboratory");
+      background-position: center, center, center top;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, 100% 100%, cover;
+      content: "";
+      pointer-events: none;
+    }
+
+    .archive-information,
+    .build-explorer,
+    .build-dossier {
+      border: 1px solid rgba(117, 230, 235, 0.34);
+      background-color: rgba(15, 36, 43, 0.68);
+      box-shadow: inset 0 1px 0 rgba(246, 243, 234, 0.08), 0 8px 28px rgba(4, 13, 17, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    .consciousness-interface {
+      background: radial-gradient(ellipse at center, rgba(87, 202, 210, 0.18), rgba(24, 49, 58, 0.12) 48%, transparent 74%);
+    }
+
+    .build-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .archive-control,
+    .trace-toggle {
+      min-height: 2.5rem;
+      border: 1px solid rgba(117, 230, 235, 0.68);
+      background: rgba(16, 43, 50, 0.62);
+      color: #f6f3ea;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 0.8rem;
+      transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .archive-control:hover,
+    .archive-control:focus-visible,
+    .trace-toggle:hover,
+    .trace-toggle:focus-visible,
+    .trace-toggle[aria-pressed="true"] {
+      border-color: #9debf0;
+      background: rgba(48, 116, 123, 0.48);
+      box-shadow: 0 0 12px rgba(117, 230, 235, 0.22);
+    }
+
+    .archive-control:focus-visible,
+    .trace-toggle:focus-visible,
+    .build-indicators button:focus-visible {
+      outline: 3px solid #9debf0;
+      outline-offset: 3px;
+    }
+
+    .build-indicators {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.35rem;
+    }
+
+    .build-indicators button {
+      width: 0.7rem;
+      height: 0.7rem;
+      flex: 0 0 auto;
+      border: 1px solid #9dbfbe;
+      border-radius: 50%;
+      background: rgba(11, 20, 25, 0.55);
+      cursor: pointer;
+    }
+
+    .build-indicators button[aria-current="true"] {
+      border-color: #9debf0;
+      background: #9debf0;
+      box-shadow: 0 0 9px rgba(117, 230, 235, 0.65);
+    }
+
+    .archive-utility {
+      display: flex;
+      justify-content: center;
+      margin: 1.25rem 0 0;
+    }
+
+    .trace-toggle {
+      min-height: 2.25rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 600px) {
+      .build-controls {
+        gap: 0.55rem;
+      }
+
+      .build-indicators {
+        gap: 0.5rem;
+        order: -1;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .archive-control,
+      .trace-toggle {
+        transition: none;
+      }
+    }
   </style>
   <script src="music.js" defer></script>
   <script src="archives.js" defer></script>
