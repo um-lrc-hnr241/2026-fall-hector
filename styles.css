@@ -2313,6 +2313,108 @@ html {
   }
 }
 
+/* Reverie System holographic neural lighting */
+.scan-graphics {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scan-ring,
+.scan-arc {
+  fill: none;
+  stroke: rgba(103, 213, 209, 0.16);
+  stroke-width: 0.22;
+}
+
+.scan-ring-middle {
+  stroke: rgba(157, 191, 190, 0.13);
+  stroke-dasharray: 0.5 1.4;
+}
+
+.scan-ring-inner {
+  stroke: rgba(103, 213, 209, 0.12);
+  stroke-dasharray: 0.35 1.8;
+}
+
+.scan-arc {
+  stroke: rgba(103, 213, 209, 0.24);
+  stroke-width: 0.28;
+  stroke-dasharray: 0.25 2.1;
+}
+
+.scan-arc-two {
+  stroke: rgba(157, 191, 190, 0.16);
+  stroke-dasharray: 0.2 2.5;
+  stroke-dashoffset: 0.8;
+}
+
+.scan-point {
+  fill: #9FE7E3;
+  filter: drop-shadow(0 0 1.1px rgba(103, 213, 209, 0.9));
+  opacity: 0.52;
+}
+
+.neural-spokes {
+  display: none;
+}
+
+.neural-pathway-glow {
+  fill: none;
+  stroke: rgba(70, 230, 235, 0.46);
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  filter: url(#pathway-glow);
+}
+
+.neural-pathway {
+  fill: none;
+  stroke: #8DFBFF;
+  stroke-width: 0.48;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px rgba(165, 255, 255, 0.95));
+}
+
+.neural-radial {
+  fill: none;
+  stroke: rgba(103, 213, 209, 0.3);
+  stroke-width: 0.28;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 0.55px rgba(103, 213, 209, 0.42));
+  transition: stroke 220ms ease, stroke-width 220ms ease, opacity 220ms ease, filter 220ms ease;
+}
+
+.neural-radial.is-explored {
+  stroke: rgba(103, 213, 209, 0.58);
+  filter: drop-shadow(0 0 0.9px rgba(103, 213, 209, 0.62));
+}
+
+.neural-radial.is-selected {
+  stroke: #A5FFFF;
+  stroke-width: 0.72;
+  stroke-dasharray: 1.2 1.2;
+  filter: drop-shadow(0 0 1.2px rgba(165, 255, 255, 0.95));
+  animation: neural-light-travel 7s linear infinite;
+}
+
+@keyframes neural-light-travel {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-radial {
+    transition: none;
+  }
+
+  .neural-radial.is-selected {
+    animation: none;
+  }
+}
+
 /* Seamless navigation and hero treatment for The Hosts page */
 body.archive-page {
   position: relative;
