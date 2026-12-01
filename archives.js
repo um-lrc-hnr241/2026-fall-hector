@@ -30,7 +30,7 @@
   interfacePanel.querySelectorAll(".neural-pathway, .neural-pathway-glow").forEach((path) => {
     path.setAttribute("d", pathway);
   });
-  const progress = document.getElementById("build-progress");
+  const progressSegments = Array.from(document.querySelectorAll("[data-progress-segment]"));
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
   const dossierTitle = document.getElementById("dossier-title");
@@ -67,7 +67,9 @@
     dossierTitle.textContent = node.dataset.title;
     dossierPreview.textContent = node.dataset.preview;
     openLink.href = `build-${number}.html`;
-    progress.value = explored.size;
+    progressSegments.forEach((segment) => {
+      segment.classList.toggle("is-explored", explored.has(Number(segment.dataset.progressSegment)));
+    });
     progressLabel.textContent = `${explored.size} / 8 EXPLORED`;
   }
 
