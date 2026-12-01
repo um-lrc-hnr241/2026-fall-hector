@@ -33,8 +33,10 @@
   const progressSegments = Array.from(document.querySelectorAll("[data-progress-segment]"));
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
+  const recordNumber = document.getElementById("record-number");
   const dossierTitle = document.getElementById("dossier-title");
   const dossierPreview = document.getElementById("dossier-preview");
+  const dossierImage = document.getElementById("dossier-image");
   const openLink = document.getElementById("open-build-link");
   const explored = new Set();
   let currentBuild = 1;
@@ -64,8 +66,14 @@
     });
 
     dossierHeading.textContent = `BUILD ${number}`;
+    recordNumber.textContent = String(number).padStart(2, "0");
     dossierTitle.textContent = node.dataset.title;
-    dossierPreview.textContent = node.dataset.preview;
+    dossierPreview.textContent = node.dataset.preview || "Select this record to open its Build page.";
+    const buildImage = node.querySelector("img");
+    if (buildImage) {
+      dossierImage.src = buildImage.src;
+      dossierImage.alt = `Build ${number} landscape preview`;
+    }
     openLink.href = `build-${number}.html`;
     progressSegments.forEach((segment) => {
       segment.classList.toggle("is-explored", explored.has(Number(segment.dataset.progressSegment)));
