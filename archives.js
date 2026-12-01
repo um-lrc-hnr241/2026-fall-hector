@@ -4,7 +4,8 @@
 
   const nodes = Array.from(interfacePanel.querySelectorAll(".build-node"));
   const indicators = Array.from(document.querySelectorAll("[data-indicator]"));
-  const selectedConnection = interfacePanel.querySelector(".neural-selected-connection");
+  const radialGroup = interfacePanel.querySelector(".neural-radials");
+  const radialConnections = [];
   const center = { x: 50, y: 50 };
   const radius = 38;
   const connectionEndpoints = {};
@@ -17,15 +18,18 @@
     connectionEndpoints[index + 1] = `${x.toFixed(3)} ${y.toFixed(3)}`;
     return connectionEndpoints[index + 1];
   });
-  interfacePanel.querySelector(".neural-spokes").setAttribute(
-    "d",
-    nodeCoordinates.map((point) => `M50 50 L${point}`).join(" ")
-  );
-  interfacePanel.querySelector(".neural-pathway").setAttribute(
-    "d",
-    `M${nodeCoordinates.join(" L")} Z`
-  );
-  selectedConnection.setAttribute("d", `M${center.x} ${center.y} L${connectionEndpoints[1]}`);
+  nodeCoordinates.forEach((point, index) => {
+    const radial = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    radial.classList.add("neural-radial");
+    radial.dataset.build = String(index + 1);
+    radial.setAttribute("d", `M${center.x} ${center.y} L${point}`);
+    radialConnections.push(radial);
+    radialGroup.append(radial);
+  });
+  const pathway = `M${nodeCoordinates.join(" L")} Z`;
+  interfacePanel.querySelectorAll(".neural-pathway, .neural-pathway-glow").forEach((path) => {
+    path.setAttribute("d", pathway);
+  });
   const progress = document.getElementById("build-progress");
   const progressLabel = document.getElementById("progress-label");
   const dossierHeading = document.getElementById("dossier-heading");
@@ -41,7 +45,11 @@
 
     currentBuild = number;
     explored.add(number);
-    selectedConnection.setAttribute("d", `M${center.x} ${center.y} L${connectionEndpoints[number]}`);
+    radialConnections.forEach((connection) => {
+      const selected = Number(connection.dataset.build) === number;
+      connection.classList.toggle("is-selected", selected);
+      connection.classList.toggle("is-explored", explored.has(Number(connection.dataset.build)));
+    });
     nodes.forEach((item) => {
       const selected = item === node;
       item.classList.toggle("is-selected", selected);
@@ -78,6 +86,8 @@
   document.getElementById("next-build").addEventListener("click", () => {
     selectBuild(currentBuild === 8 ? 1 : currentBuild + 1);
   });
+
+  selectBuild(1);
 
   document.getElementById("trace-toggle").addEventListener("click", (event) => {
     const button = event.currentTarget;
