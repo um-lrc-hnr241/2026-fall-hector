@@ -54,6 +54,126 @@
       font-weight: 700;
       letter-spacing: 0.06em;
     }
+
+    .build-dossier {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(117, 230, 235, 0.72);
+      background:
+        linear-gradient(135deg, rgba(117, 230, 235, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+        linear-gradient(315deg, rgba(117, 230, 235, 0.035) 1px, transparent 1px) 0 0 / 27px 27px,
+        linear-gradient(145deg, rgba(24, 49, 58, 0.96), rgba(11, 20, 25, 0.97));
+      box-shadow: inset 0 0 24px rgba(117, 230, 235, 0.08), 0 0 18px rgba(117, 230, 235, 0.12);
+    }
+
+    .build-dossier::before {
+      position: absolute;
+      z-index: -1;
+      inset: 7px;
+      border: 1px solid rgba(157, 191, 190, 0.24);
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+      content: "";
+      pointer-events: none;
+    }
+
+    .dossier-record-top {
+      display: flex;
+      min-height: 4.5rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(117, 230, 235, 0.34);
+      padding-bottom: 0.8rem;
+    }
+
+    .dossier-record-label,
+    .dossier-section-label {
+      margin: 0;
+      color: #9dbfbe;
+      font-family: Roboto, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+    }
+
+    .dossier-preview-image {
+      display: block;
+      width: 5.25rem;
+      height: 3.3rem;
+      flex: 0 0 auto;
+      border: 1px solid rgba(117, 230, 235, 0.65);
+      object-fit: cover;
+      box-shadow: 0 0 12px rgba(117, 230, 235, 0.16);
+    }
+
+    .build-dossier #dossier-heading {
+      margin: 1.1rem 0 0.25rem;
+      color: #f6f3ea;
+      font-family: Michroma, sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .build-dossier #dossier-title {
+      margin: 0 0 1rem;
+      color: #9dbfbe;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .dossier-section {
+      border-top: 1px solid rgba(117, 230, 235, 0.32);
+      padding-top: 0.75rem;
+    }
+
+    .dossier-section-label {
+      margin-bottom: 0.4rem;
+    }
+
+    .build-dossier #dossier-preview {
+      margin: 0;
+      color: #f6f3ea;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .build-dossier .open-build-button {
+      display: flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 1.25rem;
+      border: 1px solid #fff9e8;
+      background: #f6f3ea;
+      color: #0b1419;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.8rem 1rem;
+      text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .build-dossier .open-build-button:hover,
+    .build-dossier .open-build-button:focus-visible {
+      background: #fffdf6;
+      box-shadow: 0 0 16px rgba(246, 243, 234, 0.3);
+    }
+
+    .build-dossier .open-build-button:focus-visible {
+      outline: 3px solid #75e6eb;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .build-dossier .open-build-button {
+        transition: none;
+      }
+    }
   </style>
   <script src="music.js" defer></script>
   <script src="archives.js" defer></script>
@@ -141,19 +261,19 @@
             <button class="build-node" type="button" data-build="3" data-title="Reflexivity and Consciousness" data-preview="Build 3 explores how reflection lets a person question changing commitments while recognizing continuity with their past self." aria-pressed="false" aria-label="Select Build 3: Reflexivity and Consciousness">
               <img src="images/3_-_Build3image" alt=""><span>Build 3</span>
             </button>
-            <button class="build-node" type="button" data-build="4" data-title="Build 4" data-preview="The Build 4 essay text is not included in the planning material currently available." aria-pressed="false" aria-label="Select Build 4">
+            <button class="build-node" type="button" data-build="4" data-title="Build 4" data-preview="" aria-pressed="false" aria-label="Select Build 4">
               <img src="images/3_-_Build4image" alt=""><span>Build 4</span>
             </button>
-            <button class="build-node" type="button" data-build="5" data-title="Build 5" data-preview="The Build 5 essay text is not included in the planning material currently available." aria-pressed="false" aria-label="Select Build 5">
+            <button class="build-node" type="button" data-build="5" data-title="Build 5" data-preview="" aria-pressed="false" aria-label="Select Build 5">
               <img src="images/3_-_Build5image" alt=""><span>Build 5</span>
             </button>
             <button class="build-node" type="button" data-build="6" data-title="Consciousness, commitments, and agency" data-preview="Build 6 brings together the project’s ideas about changing commitments, reflection, memory, narration, and agency." aria-pressed="false" aria-label="Select Build 6: Consciousness, commitments, and agency">
               <img src="images/3_-_Build6image" alt=""><span>Build 6</span>
             </button>
-            <button class="build-node" type="button" data-build="7" data-title="Build 7" data-preview="The Build 7 essay text is not included in the planning material currently available." aria-pressed="false" aria-label="Select Build 7">
+            <button class="build-node" type="button" data-build="7" data-title="Build 7" data-preview="" aria-pressed="false" aria-label="Select Build 7">
               <img src="images/3_-_Build7image" alt=""><span>Build 7</span>
             </button>
-            <button class="build-node" type="button" data-build="8" data-title="Build 8" data-preview="The Build 8 essay text is not included in the planning material currently available." aria-pressed="false" aria-label="Select Build 8">
+            <button class="build-node" type="button" data-build="8" data-title="Build 8" data-preview="" aria-pressed="false" aria-label="Select Build 8">
               <img src="images/3_-_Build8image" alt=""><span>Build 8</span>
             </button>
           </div>
@@ -175,10 +295,16 @@
       </section>
 
       <aside class="build-dossier" aria-labelledby="dossier-heading" aria-live="polite">
-        <p class="dossier-label">DELOS / BUILD DOSSIER</p>
+        <div class="dossier-record-top">
+          <p class="dossier-record-label">MEMORY RECORD / <span id="record-number">01</span></p>
+          <img class="dossier-preview-image" id="dossier-image" src="images/3_-_Build1image" alt="Build 1 landscape preview">
+        </div>
         <h2 id="dossier-heading">BUILD 1</h2>
         <h3 id="dossier-title">Planning and Consciousness</h3>
-        <p id="dossier-preview">Build 1 considers Larmore’s challenge to fixed life plans and asks whether consciousness creates change or responds to unforeseen experience.</p>
+        <section class="dossier-section" aria-labelledby="dossier-key-idea-label">
+          <h4 class="dossier-section-label" id="dossier-key-idea-label">KEY IDEA</h4>
+          <p id="dossier-preview">Build 1 considers Larmore’s challenge to fixed life plans and asks whether consciousness creates change or responds to unforeseen experience.</p>
+        </section>
         <a class="open-build-button" id="open-build-link" href="build-1.html">OPEN FULL BUILD <span aria-hidden="true">→</span></a>
       </aside>
     </div>
