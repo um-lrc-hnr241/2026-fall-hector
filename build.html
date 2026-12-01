@@ -47,6 +47,21 @@
         <div class="consciousness-interface" id="consciousness-interface">
           <div class="interface-ring interface-ring-outer" aria-hidden="true"></div>
           <div class="interface-ring interface-ring-inner" aria-hidden="true"></div>
+          <svg class="scan-graphics" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle class="scan-ring scan-ring-outer" cx="50" cy="50" r="31"></circle>
+            <circle class="scan-ring scan-ring-middle" cx="50" cy="50" r="25"></circle>
+            <circle class="scan-ring scan-ring-inner" cx="50" cy="50" r="18"></circle>
+            <circle class="scan-arc scan-arc-one" cx="50" cy="50" r="36"></circle>
+            <circle class="scan-arc scan-arc-two" cx="50" cy="50" r="29"></circle>
+            <circle class="scan-point" cx="50" cy="14" r="0.65"></circle>
+            <circle class="scan-point" cx="75.46" cy="24.54" r="0.55"></circle>
+            <circle class="scan-point" cx="86" cy="50" r="0.65"></circle>
+            <circle class="scan-point" cx="75.46" cy="75.46" r="0.55"></circle>
+            <circle class="scan-point" cx="50" cy="86" r="0.65"></circle>
+            <circle class="scan-point" cx="24.54" cy="75.46" r="0.55"></circle>
+            <circle class="scan-point" cx="14" cy="50" r="0.65"></circle>
+            <circle class="scan-point" cx="24.54" cy="24.54" r="0.55"></circle>
+          </svg>
           <svg class="neural-connections" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <defs>
               <filter id="pathway-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -54,9 +69,10 @@
                 <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
               </filter>
             </defs>
-            <path class="neural-spokes" d="M50 50 L50 10 M50 50 L78.284 21.716 M50 50 L90 50 M50 50 L78.284 78.284 M50 50 L50 90 M50 50 L21.716 78.284 M50 50 L10 50 M50 50 L21.716 21.716"></path>
-            <path class="neural-selected-connection" d="M50 50 L50 10"></path>
+            <path class="neural-spokes" d="M50 50 L50 10 M50 50 L78.284 21.716 M50 50 L90 50 M50 50 L78.284 78.284 M50 50 L50 90 M50 50 L21.716 78.284 M50 50 L10 50 M50 50 L21.716 21.716 Z"></path>
+            <path class="neural-pathway-glow" d="M50 10 L78.284 21.716 L90 50 L78.284 78.284 L50 90 L21.716 78.284 L10 50 L21.716 21.716 Z"></path>
             <path class="neural-pathway" d="M50 10 L78.284 21.716 L90 50 L78.284 78.284 L50 90 L21.716 78.284 L10 50 L21.716 21.716 Z"></path>
+            <g class="neural-radials"></g>
           </svg>
           <div class="interface-core" aria-hidden="true"><img src="images/6_-_Holographichuman" alt=""></div>
           <div class="build-nodes" aria-label="Eight Builds">
