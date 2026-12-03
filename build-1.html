@@ -8,6 +8,178 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .research-files {
+      margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .research-files-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .research-files-heading h2,
+    .research-files-count {
+      margin: 0;
+      color: #f6f3ea;
+      font-family: Roboto, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .research-files-heading h2 {
+      flex: 0 0 auto;
+    }
+
+    .research-files-rule {
+      height: 1px;
+      flex: 1;
+      background: #75e6eb;
+      box-shadow: 0 0 7px rgba(117, 230, 235, 0.45);
+    }
+
+    .research-files-count {
+      flex: 0 0 auto;
+      color: #9dbfbe;
+    }
+
+    .research-file-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .research-file-card {
+      display: grid;
+      min-height: 8.25rem;
+      grid-template-columns: 2.5rem 1px minmax(0, 1fr);
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem;
+      border: 1px solid rgba(117, 230, 235, 0.58);
+      background: rgba(24, 49, 58, 0.76);
+      box-shadow: 0 0 10px rgba(117, 230, 235, 0.1);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      color: #f6f3ea;
+      text-decoration: none;
+      transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .research-file-card:hover {
+      transform: translateY(-3px);
+      background: rgba(31, 66, 75, 0.9);
+      box-shadow: 0 0 17px rgba(117, 230, 235, 0.28);
+    }
+
+    .research-file-card:focus-visible {
+      outline: 3px solid #9debf0;
+      outline-offset: 4px;
+    }
+
+    .research-file-icon {
+      width: 2rem;
+      height: 2.25rem;
+      color: #9debf0;
+    }
+
+    .research-file-divider {
+      width: 1px;
+      height: 3.5rem;
+      background: rgba(157, 191, 190, 0.55);
+    }
+
+    .research-file-copy {
+      min-width: 0;
+    }
+
+    .research-file-label {
+      margin: 0 0 0.3rem;
+      color: #9dbfbe;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .research-file-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .research-file-open {
+      margin: 0.65rem 0 0;
+      border-top: 1px solid rgba(157, 191, 190, 0.5);
+      padding-top: 0.55rem;
+      color: #9debf0;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+
+    .research-file-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .research-file-button {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid #9dbfbe;
+      background: #18313a;
+      color: #f6f3ea;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .research-file-button:hover,
+    .research-file-button:focus-visible {
+      background: #24505a;
+      box-shadow: 0 0 12px rgba(117, 230, 235, 0.22);
+    }
+
+    .research-file-button:focus-visible {
+      outline: 3px solid #9debf0;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .research-file-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .research-file-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .research-file-actions {
+        flex-direction: column;
+      }
+
+      .research-file-button {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .research-file-card,
+      .research-file-button {
+        transition: none;
+      }
+    }
+  </style>
   <script src="music.js" defer></script>
 </head>
 <body>
@@ -33,18 +205,49 @@
     <p class="eyebrow">The Archives · Build 1</p>
     <h1>Build 1</h1>
     <p class="lead">This page is part of the project’s collection of build essays.</p>
-    <section aria-labelledby="member-essays-heading">
-      <h2 id="member-essays-heading">Individual member essays</h2>
-      <ul class="build-card-list">
-        <li><a href="build-1/jacob-dubow.html">Jacob Dubow</a></li>
-        <li><a href="build-1/vivian-jones.html">Vivian Jones</a></li>
-        <li><a href="build-1/morgan-jo-kniebbe.html">Morgan Jo Kniebbe</a></li>
-        <li><a href="build-1/kavya-krishnakumar.html">Kavya Krishnakumar</a></li>
-        <li><a href="build-1/yen-hoang-ta.html">Yen Hoang Ta</a></li>
-        <li><a href="build-1/maya-thornton.html">Maya Thornton</a></li>
-      </ul>
+    <section class="research-files" aria-labelledby="member-essays-heading">
+      <div class="research-files-heading">
+        <h2 id="member-essays-heading">INDIVIDUAL RESEARCH FILES</h2>
+        <span class="research-files-rule" aria-hidden="true"></span>
+        <p class="research-files-count">06 RECORDS</p>
+      </div>
+      <div class="research-file-grid">
+        <a class="research-file-card" href="build-1/jacob-dubow.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 01</span><span class="research-file-name">Jacob Dubow</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+        <a class="research-file-card" href="build-1/vivian-jones.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 02</span><span class="research-file-name">Vivian Jones</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+        <a class="research-file-card" href="build-1/morgan-jo-kniebbe.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 03</span><span class="research-file-name">Morgan Jo Kniebbe</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+        <a class="research-file-card" href="build-1/kavya-krishnakumar.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 04</span><span class="research-file-name">Kavya Krishnakumar</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+        <a class="research-file-card" href="build-1/yen-hoang-ta.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 05</span><span class="research-file-name">Yen Hoang Ta</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+        <a class="research-file-card" href="build-1/maya-thornton.html">
+          <svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="research-file-divider" aria-hidden="true"></span>
+          <span class="research-file-copy"><span class="research-file-label">ESSAY / 06</span><span class="research-file-name">Maya Thornton</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span>
+        </a>
+      </div>
+      <nav class="research-file-actions" aria-label="Build navigation">
+        <a class="research-file-button" href="build.html">← Return to The Archives</a>
+        <a class="research-file-button" href="build-2.html">Next Build →</a>
+      </nav>
     </section>
-    <p><a href="build.html">Return to The Archives and explore all builds</a></p>
   </main>
   <footer class="site-footer">
     <p>A student project on <cite>Westworld</cite>, consciousness, and the self.</p>
