@@ -356,12 +356,21 @@
 
     /* Enlarge the existing transparent hologram without placing it above nodes. */
     .interface-core {
+      position: absolute;
       z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 28%;
+      height: 44%;
+      transform: translate(-50%, -50%);
       pointer-events: none;
     }
 
     .interface-core img {
-      transform: scale(1.5);
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       filter: drop-shadow(0 0 8px rgba(117, 230, 235, 0.72)) drop-shadow(0 0 20px rgba(77, 212, 225, 0.48));
     }
 
@@ -371,7 +380,13 @@
 
     /* Cyan illumination stays transparent so the laboratory background remains visible. */
     .consciousness-interface {
+      position: relative;
       background: radial-gradient(ellipse at center, rgba(87, 202, 210, 0.28), rgba(24, 49, 58, 0.12) 43%, transparent 72%);
+    }
+
+    .scan-graphics,
+    .neural-connections {
+      z-index: 0;
     }
 
     .neural-spokes,
