@@ -312,6 +312,94 @@
         transition: none;
       }
     }
+
+    /* Keep the build artwork edge-to-edge inside its existing circular nodes. */
+    .build-node {
+      overflow: hidden;
+      border: 0;
+      border-radius: 50%;
+      padding: 0;
+      background: transparent;
+      box-shadow: 0 0 0 1px rgba(157, 235, 240, 0.72);
+    }
+
+    .build-node::before,
+    .build-node::after {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .build-node img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .build-node span {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0.5rem;
+      left: 0;
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 1px 3px #000, 0 0 8px #000;
+    }
+
+    .build-node.is-selected {
+      box-shadow: 0 0 0 2px #9debf0, 0 0 16px rgba(117, 230, 235, 0.72);
+    }
+
+    /* Enlarge the existing transparent hologram without placing it above nodes. */
+    .interface-core {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .interface-core img {
+      transform: scale(1.5);
+      filter: drop-shadow(0 0 8px rgba(117, 230, 235, 0.72)) drop-shadow(0 0 20px rgba(77, 212, 225, 0.48));
+    }
+
+    .build-nodes {
+      z-index: 2;
+    }
+
+    /* Cyan illumination stays transparent so the laboratory background remains visible. */
+    .consciousness-interface {
+      background: radial-gradient(ellipse at center, rgba(87, 202, 210, 0.28), rgba(24, 49, 58, 0.12) 43%, transparent 72%);
+    }
+
+    .neural-spokes,
+    .neural-pathway,
+    .neural-radial {
+      stroke: #72dce5;
+      filter: url(#pathway-glow) drop-shadow(0 0 2px rgba(117, 230, 235, 0.72));
+    }
+
+    .neural-spokes {
+      opacity: 0.72;
+    }
+
+    .neural-pathway {
+      stroke: #a7f5f5;
+      filter: url(#pathway-glow) drop-shadow(0 0 4px rgba(117, 230, 235, 0.88));
+    }
+
+    .neural-pathway-glow {
+      filter: url(#pathway-glow) drop-shadow(0 0 7px rgba(117, 230, 235, 0.72));
+      opacity: 0.85;
+    }
+
+    .neural-radial.is-selected {
+      stroke: #e0ffff;
+      filter: url(#pathway-glow) drop-shadow(0 0 5px #75e6eb) drop-shadow(0 0 10px rgba(117, 230, 235, 0.9));
+      opacity: 1;
+    }
   </style>
   <script src="music.js" defer></script>
   <script src="archives.js" defer></script>
