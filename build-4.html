@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="build-subpage.css">
   <script src="music.js" defer></script>
 </head>
 <body>
@@ -26,26 +27,29 @@
   </header>
   <main id="main">
     <nav aria-label="Breadcrumb">
-      <ol>
-        <li><a href="build.html">The Archives</a></li>
-        <li aria-current="page">Build 4</li>
-      </ol>
+      <p class="record-breadcrumb"><a href="build.html">← THE ARCHIVES</a><span aria-hidden="true"> / </span><span aria-current="page">BUILD 04</span></p>
     </nav>
-    <p class="eyebrow">The Archives · Build 4</p>
-    <h1>Build 4</h1>
-    <p class="lead">This page is part of the project’s collection of build essays.</p>
-    <section aria-labelledby="member-essays-heading">
-      <h2 id="member-essays-heading">Individual member essays</h2>
-      <ul class="build-card-list">
-        <li><a href="build-4/jacob-dubow.html">Jacob Dubow</a></li>
-        <li><a href="build-4/vivian-jones.html">Vivian Jones</a></li>
-        <li><a href="build-4/morgan-jo-kniebbe.html">Morgan Jo Kniebbe</a></li>
-        <li><a href="build-4/kavya-krishnakumar.html">Kavya Krishnakumar</a></li>
-        <li><a href="build-4/yen-hoang-ta.html">Yen Hoang Ta</a></li>
-        <li><a href="build-4/maya-thornton.html">Maya Thornton</a></li>
-      </ul>
+    <section class="record-hero" aria-labelledby="record-heading">
+      <div class="record-hero-copy">
+        <p class="record-label">DELOS RESEARCH RECORD / 04</p>
+        <h1 id="record-heading">BUILD 4</h1>
+        <p class="record-subtitle">Build 4 Essays</p>
+        <p class="record-description">Explore the individual essays from our team.</p>
+      </div>
+      <div class="record-visual" aria-hidden="true"><img src="images/3_-_Build4image" alt=""></div>
     </section>
-    <p><a href="build.html">Return to The Archives and explore all builds</a></p>
+    <section class="research-files" aria-labelledby="member-essays-heading">
+      <div class="research-files-heading"><h2 id="member-essays-heading">INDIVIDUAL RESEARCH FILES</h2><span class="research-files-rule" aria-hidden="true"></span><p class="research-files-count">06 RECORDS</p></div>
+      <div class="research-file-grid">
+        <a class="research-file-card" href="build-4/jacob-dubow.html"><span class="research-file-icon" aria-hidden="true">01</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 01</span><span class="research-file-name">Jacob Dubow</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-4/vivian-jones.html"><span class="research-file-icon" aria-hidden="true">02</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 02</span><span class="research-file-name">Vivian Jones</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-4/morgan-jo-kniebbe.html"><span class="research-file-icon" aria-hidden="true">03</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 03</span><span class="research-file-name">Morgan Jo Kniebbe</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-4/kavya-krishnakumar.html"><span class="research-file-icon" aria-hidden="true">04</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 04</span><span class="research-file-name">Kavya Krishnakumar</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-4/yen-hoang-ta.html"><span class="research-file-icon" aria-hidden="true">05</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 05</span><span class="research-file-name">Yen Hoang Ta</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-4/maya-thornton.html"><span class="research-file-icon" aria-hidden="true">06</span><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 06</span><span class="research-file-name">Maya Thornton</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+      </div>
+      <nav class="research-file-actions" aria-label="Build navigation"><a class="research-file-button" href="build.html">← Return to The Archives</a><a class="research-file-button" href="build-5.html">Next Build →</a></nav>
+    </section>
   </main>
   <footer class="site-footer">
     <p>A student project on <cite>Westworld</cite>, consciousness, and the self.</p>
