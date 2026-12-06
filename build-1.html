@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
     .research-files {
@@ -179,6 +180,159 @@
         transition: none;
       }
     }
+
+    .record-breadcrumb {
+      margin: 0 0 0.85rem;
+      color: #9dbfbe;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .record-breadcrumb a {
+      color: #9dbfbe;
+      text-decoration: none;
+    }
+
+    .record-breadcrumb a:hover,
+    .record-breadcrumb a:focus-visible {
+      color: #f6f3ea;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .record-breadcrumb a:focus-visible {
+      outline: 2px solid #9debf0;
+      outline-offset: 4px;
+    }
+
+    .record-hero {
+      position: relative;
+      display: flex;
+      min-height: 250px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      border: 1px solid rgba(117, 230, 235, 0.78);
+      background:
+        linear-gradient(110deg, rgba(11, 20, 25, 0.97) 0%, rgba(15, 39, 46, 0.94) 58%, rgba(11, 20, 25, 0.82) 100%),
+        url("images/6_-_Laboratory") center 48% / cover no-repeat;
+      box-shadow: inset 0 0 22px rgba(117, 230, 235, 0.12), 0 0 18px rgba(117, 230, 235, 0.14);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    }
+
+    .record-hero-copy {
+      position: relative;
+      z-index: 2;
+      box-sizing: border-box;
+      width: 55%;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .record-label {
+      margin: 0 0 0.8rem;
+      color: #9debf0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .record-hero h1 {
+      margin: 0;
+      color: #f6f3ea;
+      font-family: Michroma, sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .record-subtitle {
+      margin: 0.65rem 0 0;
+      color: #f6f3ea;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .record-description {
+      margin: 1.15rem 0 0;
+      color: #f6f3ea;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .record-visual {
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 0 auto;
+      width: 47%;
+      overflow: hidden;
+    }
+
+    .record-visual::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0b1419 0%, rgba(11, 20, 25, 0.72) 19%, rgba(11, 20, 25, 0.12) 58%, rgba(11, 20, 25, 0.18) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .record-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.78;
+    }
+
+    .record-scan-arcs {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 56%;
+      width: min(78%, 260px);
+      height: auto;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .record-scan-arcs circle {
+      fill: none;
+      stroke: #9debf0;
+      stroke-width: 0.55;
+      opacity: 0.52;
+      stroke-dasharray: 26 11;
+      filter: drop-shadow(0 0 3px rgba(117, 230, 235, 0.7));
+    }
+
+    .record-scan-arcs circle:nth-child(2) {
+      stroke-width: 0.35;
+      opacity: 0.34;
+      stroke-dasharray: 12 8;
+    }
+
+    @media (max-width: 600px) {
+      .record-hero {
+        min-height: 270px;
+      }
+
+      .record-hero-copy {
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      .record-visual {
+        width: 72%;
+        opacity: 0.58;
+      }
+
+      .record-visual::after {
+        background: linear-gradient(90deg, rgba(11, 20, 25, 0.94), rgba(11, 20, 25, 0.42) 70%, rgba(11, 20, 25, 0.24));
+      }
+    }
   </style>
   <script src="music.js" defer></script>
 </head>
@@ -197,14 +351,23 @@
   </header>
   <main id="main">
     <nav aria-label="Breadcrumb">
-      <ol>
-        <li><a href="build.html">The Archives</a></li>
-        <li aria-current="page">Build 1</li>
-      </ol>
+      <p class="record-breadcrumb"><a href="build.html">← THE ARCHIVES</a><span aria-hidden="true"> / </span><span aria-current="page">BUILD 01</span></p>
     </nav>
-    <p class="eyebrow">The Archives · Build 1</p>
-    <h1>Build 1</h1>
-    <p class="lead">This page is part of the project’s collection of build essays.</p>
+    <section class="record-hero" aria-labelledby="record-heading">
+      <div class="record-hero-copy">
+        <p class="record-label">DELOS RESEARCH RECORD / 01</p>
+        <h1 id="record-heading">BUILD 1</h1>
+        <p class="record-subtitle">Planning and Consciousness</p>
+        <p class="record-description">Explore the individual essays from our team.</p>
+      </div>
+      <div class="record-visual" aria-hidden="true">
+        <img src="images/3_-_Build1image" alt="">
+        <svg class="record-scan-arcs" viewBox="0 0 100 100" focusable="false">
+          <circle cx="50" cy="50" r="43"></circle>
+          <circle cx="50" cy="50" r="34"></circle>
+        </svg>
+      </div>
+    </section>
     <section class="research-files" aria-labelledby="member-essays-heading">
       <div class="research-files-heading">
         <h2 id="member-essays-heading">INDIVIDUAL RESEARCH FILES</h2>
