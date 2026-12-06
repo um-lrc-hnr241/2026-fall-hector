@@ -1,0 +1,133 @@
+main#main {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+main#main > nav[aria-label="Breadcrumb"] {
+  margin-bottom: 1.25rem;
+  color: #9dbfbe;
+  font-size: 0.85rem;
+}
+
+main#main > nav[aria-label="Breadcrumb"] a,
+main#main > p > a {
+  color: #9debf0;
+  text-underline-offset: 0.2em;
+}
+
+main#main > nav[aria-label="Breadcrumb"] a:focus-visible,
+main#main > p > a:focus-visible,
+.build-essay a:focus-visible {
+  outline: 3px solid #9debf0;
+  outline-offset: 4px;
+}
+
+main#main > h1 {
+  margin: 0.3rem 0 1rem;
+  color: #f6f3ea;
+  font-family: Michroma, sans-serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.25;
+}
+
+main#main > .eyebrow {
+  margin: 0 0 0.5rem;
+  color: #9debf0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+main#main > .lead {
+  max-width: 800px;
+  color: #9dbfbe;
+}
+
+.build-essay {
+  box-sizing: border-box;
+  width: min(100%, 800px);
+  margin: 2rem auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgba(117, 230, 235, 0.48);
+  border-left: 3px solid #75e6eb;
+  background: linear-gradient(145deg, rgba(24, 49, 58, 0.78), rgba(11, 20, 25, 0.94));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 0 20px rgba(117, 230, 235, 0.04);
+  color: #f6f3ea;
+  line-height: 1.8;
+}
+
+.build-essay h2 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(117, 230, 235, 0.5);
+  color: #f6f3ea;
+  font-family: Michroma, sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  line-height: 1.5;
+}
+
+.build-essay p {
+  margin: 0 0 1.2rem;
+  color: #f6f3ea;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.build-essay p:last-child {
+  margin-bottom: 0;
+}
+
+.build-essay blockquote {
+  margin: 1.5rem 0;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 2px solid #9dbfbe;
+  color: #f6f3ea;
+}
+
+.build-essay blockquote p {
+  color: #f6f3ea;
+}
+
+.build-essay cite {
+  color: #9dbfbe;
+}
+
+main#main > p > a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid #9dbfbe;
+  background: #18313a;
+  color: #f6f3ea;
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+main#main > p > a:hover,
+main#main > p > a:focus-visible {
+  background: #24505a;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  main#main {
+    padding: 1rem;
+  }
+
+  .build-essay {
+    margin-block: 1.25rem;
+    padding: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
