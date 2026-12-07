@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="build-subpage.css">
   <script src="music.js" defer></script>
 </head>
 <body>
@@ -18,33 +19,37 @@
       <ul>
         <li><a href="index.html">Welcome to <em>Westworld</em></a></li>
         <li><a href="team.html">The Hosts</a></li>
-        <li><a href="build.html">The Archives</a></li>
+        <li><a href="build.html" aria-current="page">The Archives</a></li>
         <li><a href="conclusion.html">Awaken</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <nav aria-label="Breadcrumb">
-      <ol>
-        <li><a href="build.html">The Archives</a></li>
-        <li aria-current="page">Build 3</li>
-      </ol>
+      <p class="record-breadcrumb"><a href="build.html">← THE ARCHIVES</a><span aria-hidden="true"> / </span><span aria-current="page">BUILD 03</span></p>
     </nav>
-    <p class="eyebrow">The Archives · Build 3</p>
-    <h1>Build 3</h1>
-    <p class="lead">This page is part of the project’s collection of build essays.</p>
-    <section aria-labelledby="member-essays-heading">
-      <h2 id="member-essays-heading">Individual member essays</h2>
-      <ul class="build-card-list">
-        <li><a href="build-3/jacob-dubow.html">Jacob Dubow</a></li>
-        <li><a href="build-3/vivian-jones.html">Vivian Jones</a></li>
-        <li><a href="build-3/morgan-jo-kniebbe.html">Morgan Jo Kniebbe</a></li>
-        <li><a href="build-3/kavya-krishnakumar.html">Kavya Krishnakumar</a></li>
-        <li><a href="build-3/yen-hoang-ta.html">Yen Hoang Ta</a></li>
-        <li><a href="build-3/maya-thornton.html">Maya Thornton</a></li>
-      </ul>
+    <section class="record-hero" aria-labelledby="record-heading">
+      <div class="record-hero-copy">
+        <p class="record-label">DELOS RESEARCH RECORD / 03</p>
+        <h1 id="record-heading">BUILD 3</h1>
+        <p class="record-subtitle">Build 3 Essays</p>
+        <p class="record-description">This page is part of the project’s collection of build essays.</p>
+      </div>
+      <div class="record-visual" aria-hidden="true"><img src="images/3_-_Build3image" alt=""></div>
     </section>
-    <p><a href="build.html">Return to The Archives and explore all builds</a></p>
+    <section class="research-files" aria-labelledby="member-essays-heading">
+      <div class="research-files-heading"><h2 id="member-essays-heading">INDIVIDUAL RESEARCH FILES</h2><span class="research-files-rule" aria-hidden="true"></span><p class="research-files-count">06 RECORDS</p></div>
+      <div class="research-file-grid">
+        <a class="research-file-card" href="build-3/jacob-dubow.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 01</span><span class="research-file-name">Jacob Dubow</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-3/vivian-jones.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 02</span><span class="research-file-name">Vivian Jones</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-3/morgan-jo-kniebbe.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 03</span><span class="research-file-name">Morgan Jo Kniebbe</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-3/kavya-krishnakumar.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 04</span><span class="research-file-name">Kavya Krishnakumar</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-3/yen-hoang-ta.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 05</span><span class="research-file-name">Yen Hoang Ta</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+        <a class="research-file-card" href="build-3/maya-thornton.html"><svg class="research-file-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h14l8 8v25H5v-33Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 2v8h8M10 17h12M10 22h12M10 27h8" stroke="currentColor" stroke-width="1.5"/></svg><span class="research-file-divider" aria-hidden="true"></span><span class="research-file-copy"><span class="research-file-label">ESSAY / 06</span><span class="research-file-name">Maya Thornton</span><span class="research-file-open">OPEN RESEARCH FILE →</span></span></a>
+      </div>
+      <nav class="research-file-actions" aria-label="Build navigation"><a class="research-file-button" href="build.html">← Return to The Archives</a><a class="research-file-button" href="build-4.html">Next Build →</a></nav>
+    </section>
+
   </main>
   <footer class="site-footer">
     <p>A student project on <cite>Westworld</cite>, consciousness, and the self.</p>
