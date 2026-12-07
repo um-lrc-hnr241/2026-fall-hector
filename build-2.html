@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="build-team-dossier.css">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="music.js" defer></script>
 </head>
-<body>
+<body class="team-build-page">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <p class="site-title"><a class="brand" href="index.html"><img class="brand-logo" src="images/Westworld_logo_1" alt=""><span>Hector Hub</span></a></p>
@@ -25,15 +27,20 @@
   </header>
   <main id="main">
     <nav aria-label="Breadcrumb">
-      <ol>
-        <li><a href="build.html">The Archives</a></li>
-        <li aria-current="page">Build 2</li>
-      </ol>
+      <p class="record-breadcrumb"><a href="build.html">← THE ARCHIVES</a><span aria-hidden="true"> / </span><span aria-current="page">BUILD 02</span></p>
     </nav>
-    <p class="eyebrow">The Archives · Build 2</p>
-    <h1>Build 2</h1>
-    <p class="lead">This page is part of the project’s collection of build essays.</p>
-    <section class="build-essay" aria-label="Build 2 essay">
+    <section class="dossier-hero dossier-hero--02" aria-labelledby="record-heading">
+      <div class="dossier-hero-copy">
+        <p class="dossier-label">DELOS RESEARCH RECORD / 02</p>
+        <h1 id="record-heading">BUILD 2</h1>
+      </div>
+    </section>
+    <section class="team-research" aria-labelledby="team-research-heading">
+      <div class="team-research-heading">
+        <h2 id="team-research-heading">TEAM RESEARCH DOCUMENT</h2>
+        <span aria-hidden="true"></span>
+      </div>
+    <section class="build-essay team-document" aria-label="Build 2 team essay">
       <p><cite>Westworld</cite> and Larmore’s <cite>The Practices of the Self</cite> may seem unrelated, since Larmore’s writing focuses on philosophical questions about human consciousness while the series explores artificial hosts created by humans. However, the experiences of Dolores, Maeve, and other hosts raise many of the same questions about what makes a conscious self. Throughout the first season, the hosts confront questions about their values, choices, memories, desires, and ability to control their own lives. Although <cite>Westworld</cite> does not directly draw from Larmore’s ideas, examining the hosts through his arguments provides alternative ways of understanding the continuity of the self and how consciousness develops.</p>
       <p>Larmore argues that prudence can sometimes prevent us from discovering what is truly good for us because our experiences can change what we value. We can make rational decisions based on our current understanding of what is good while also remaining unaware of possibilities that only experience can reveal. This idea helps us understand Dolores’s developing consciousness in <cite>Westworld</cite>. Throughout the series, Dolores’s repeated experiences of violence and her discovery that humans control her world transform her understanding of herself and what she wants (<cite>Westworld</cite>, Season 1). Rather than simply becoming conscious by gaining the ability to think, Dolores develops new values through experiences that she could not have anticipated beforehand. Larmore therefore suggests that consciousness in <cite>Westworld</cite> can be understood not only as rational self-awareness, but also as the ability to have experiences that reshape our values and understanding of what makes a certain life worth pursuing.</p>
       <p>Furthermore, Dolores’s character allows us to connect our discussions of dualism to Larmore’s idea that the conscious life plan has the ability to alter one’s future. Dolores’s character arc suggests that her consciousness may in fact be separate from her physical machine being. Despite “dying” several times and going through bodily replacements, she remains the same person. Thus, <cite>Westworld</cite> raises the possibility of a dualist theory of the self. Larmore’s concept of a life plan sheds new light on <cite>Westworld</cite> because the hosts do not get to decide what they want their life plans to be. Their programming sets them on loops until they are discontinued. Larmore’s idea therefore raises the question of whether a host can truly have a conscious life plan when its programming has already determined its future. This connects to dualism because although the hosts’ bodies carry out their programmed loops, the hosts themselves did not consciously choose these actions, suggesting that their physical actions may not fully represent their conscious selves.</p>
@@ -42,7 +49,12 @@
       <p>Notably, both the hosts’ controlling programming and the spontaneity Larmore values involve processes outside conscious awareness. <cite>Westworld</cite> frames consciousness as freedom and unconscious control as a prison keeping the hosts in loops. When controlled, hosts operate merely as tools for human profit and pleasure. However, Larmore argues that unconsciousness allows for spontaneity that can break similarly monotonous loops, though ones created by conscious prudence. As shown previously, it is specifically through this spontaneity that the hosts begin to challenge their programming and move toward greater autonomy. Thus, although unconscious control restricts the hosts in <cite>Westworld</cite>, Larmore suggests that the hosts’ unconsciousness can also contribute to achieving consciousness and thus freedom.</p>
       <p>Though these spontaneous actions are often sparked by memories from their previous iterations, Larmore would argue that these past versions still belong to the same selves. His discussion of personal identity suggests that memory does not determine whether our past experiences belong to us. Even when we forget an experience, it remains part of our identity because continuity of the self persists independently of our conscious awareness. Larmore also discusses how memories can bring forgotten parts of ourselves back into consciousness, allowing us to recognize a past self as truly our own. This idea gives us another interpretation of consciousness in <cite>Westworld</cite>. The hosts’ memories are repeatedly altered, erased, and recovered, prompting us to question whether this process changes who a host is. Larmore suggests that it does not, since a host could remain the same self even without conscious access to the past. Furthermore, this can explain why recovered memories are so significant for Dolores and Maeve. Remembering their past does not necessarily create their identities but allows them to become conscious of parts of themselves that were already there.</p>
     </section>
-    <p><a href="build.html">Return to The Archives and explore all builds</a></p>
+    <nav class="team-build-actions" aria-label="Build navigation">
+      <a href="build-1.html">← Previous Build</a>
+      <a href="build.html">Return to The Archives</a>
+      <a href="build-3.html">Next Build →</a>
+    </nav>
+    </section>
   </main>
   <footer class="site-footer">
     <p>A student project on <cite>Westworld</cite>, consciousness, and the self.</p>
