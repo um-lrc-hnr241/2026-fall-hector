@@ -1,0 +1,206 @@
+/* Shared Delos dossier presentation for the team-essay build pages. */
+.team-build-page main#main {
+  box-sizing: border-box;
+  padding-bottom: 10rem;
+}
+
+.team-build-page .record-breadcrumb {
+  margin: 0 0 0.85rem;
+  color: #9dbfbe;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.team-build-page .record-breadcrumb a {
+  color: #9dbfbe;
+  text-decoration: none;
+}
+
+.team-build-page .record-breadcrumb a:hover,
+.team-build-page .record-breadcrumb a:focus-visible {
+  color: #f6f3ea;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.team-build-page .record-breadcrumb a:focus-visible,
+.team-build-page .team-build-actions a:focus-visible {
+  outline: 3px solid #9debf0;
+  outline-offset: 4px;
+}
+
+.dossier-hero {
+  position: relative;
+  display: flex;
+  min-height: 250px;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgba(117, 230, 235, 0.78);
+  background-color: #0b1419;
+  background-position: center, center 48%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 22px rgba(117, 230, 235, 0.12), 0 0 18px rgba(117, 230, 235, 0.14);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+.dossier-hero--02 {
+  background-image: linear-gradient(90deg, rgba(11, 20, 25, 0.98) 0%, rgba(11, 20, 25, 0.92) 44%, rgba(11, 20, 25, 0.3) 100%), url("images/3_-_Build2image");
+}
+
+.dossier-hero--06 {
+  background-image: linear-gradient(90deg, rgba(11, 20, 25, 0.98) 0%, rgba(11, 20, 25, 0.92) 44%, rgba(11, 20, 25, 0.3) 100%), url("images/3_-_Build6image");
+}
+
+.dossier-hero-copy {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 60%;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.dossier-label {
+  margin: 0 0 0.8rem;
+  color: #9debf0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.dossier-hero h1 {
+  margin: 0;
+  color: #f6f3ea;
+  font-family: Michroma, Roboto, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.team-research {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.team-research-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.team-research-heading h2 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #f6f3ea;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.team-research-heading span {
+  height: 1px;
+  flex: 1;
+  background: #75e6eb;
+  box-shadow: 0 0 7px rgba(117, 230, 235, 0.45);
+}
+
+.team-build-page .build-essay.team-document {
+  box-sizing: border-box;
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(117, 230, 235, 0.48);
+  border-left: 2px solid #75e6eb;
+  background: linear-gradient(145deg, rgba(24, 49, 58, 0.92), rgba(11, 20, 25, 0.97));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 0 20px rgba(117, 230, 235, 0.04);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  color: #f6f3ea;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.team-build-page .build-essay.team-document p {
+  margin: 0 0 1.5rem;
+  color: #f6f3ea;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.team-build-page .build-essay.team-document p:last-child {
+  margin-bottom: 0;
+}
+
+.team-build-page .build-essay.team-document cite {
+  color: #9dbfbe;
+}
+
+.team-build-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem auto 0;
+}
+
+.team-build-actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #9dbfbe;
+  background: #18313a;
+  color: #f6f3ea;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.team-build-actions a:hover,
+.team-build-actions a:focus-visible {
+  background: #24505a;
+  box-shadow: 0 0 12px rgba(117, 230, 235, 0.22);
+}
+
+@media (max-width: 600px) {
+  .dossier-hero {
+    min-height: 230px;
+  }
+
+  .dossier-hero-copy {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .team-build-page .build-essay.team-document {
+    padding: 1.25rem;
+  }
+
+  .team-build-page .build-essay.team-document p {
+    font-size: 1rem;
+  }
+
+  .team-build-actions {
+    flex-direction: column;
+  }
+
+  .team-build-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-build-actions a {
+    transition: none;
+  }
+}
