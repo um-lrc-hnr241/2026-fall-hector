@@ -13,9 +13,9 @@
     .story-so-far {
       position: relative;
       box-sizing: border-box;
-      width: min(100%, 900px);
+      width: min(94%, 1600px);
       margin: 0 auto clamp(2rem, 5vw, 3.5rem);
-      padding: clamp(1.5rem, 4vw, 3rem);
+      padding: clamp(2rem, 5vw, 4.5rem);
       overflow: hidden;
       border: 1px solid rgba(117, 230, 235, 0.62);
       background: linear-gradient(145deg, rgba(24, 49, 58, 0.88), rgba(11, 20, 25, 0.92));
@@ -46,15 +46,15 @@
     .story-so-far h2 {
       margin: 0 0 1.5rem;
       color: #f6f3ea;
-      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
       letter-spacing: 0.08em;
     }
 
     .story-so-far p {
-      margin: 0 0 1.4rem;
+      margin: 0 0 1.6rem;
       color: #f6f3ea;
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: clamp(1.05rem, 1.15vw, 1.2rem);
+      line-height: 1.8;
     }
 
     .story-so-far p:last-child {
@@ -68,7 +68,7 @@
 
     @media (max-width: 600px) {
       .story-so-far {
-        padding: 1.25rem;
+        padding: 1.5rem;
       }
     }
 
