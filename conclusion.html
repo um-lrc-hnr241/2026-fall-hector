@@ -71,6 +71,151 @@
         padding: 1.25rem;
       }
     }
+
+    .illustration-transition {
+      position: relative;
+      display: grid;
+      min-height: 6rem;
+      place-items: center;
+      margin: -1rem auto 1.5rem;
+    }
+
+    .illustration-transition::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(117, 230, 235, 0.72), rgba(117, 230, 235, 0.25), transparent);
+      box-shadow: 0 0 9px rgba(117, 230, 235, 0.28);
+      content: "";
+    }
+
+    .illustration-transition::after {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 2px);
+      width: 5px;
+      height: 1.5rem;
+      background: linear-gradient(to bottom, transparent, #9debf0, transparent);
+      filter: drop-shadow(0 0 5px rgba(117, 230, 235, 0.8));
+      content: "";
+      animation: illustration-scan 2.8s ease-in-out infinite;
+    }
+
+    .illustration-explore-button {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid #f6f3ea;
+      background: #f6f3ea;
+      color: #0b1419;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .illustration-explore-button:hover,
+    .illustration-explore-button:focus-visible {
+      transform: translateY(-2px);
+      background: #fffdf6;
+      box-shadow: 0 0 16px rgba(246, 243, 234, 0.22), 0 0 14px rgba(117, 230, 235, 0.2);
+    }
+
+    .illustration-explore-button:focus-visible {
+      outline: 3px solid #9debf0;
+      outline-offset: 4px;
+    }
+
+    .awaken-gallery-page .illustration-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(1rem, 2.5vw, 2rem);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .awaken-gallery-page .illustration-card {
+      display: block;
+      min-width: 0;
+      height: auto;
+      padding: 0.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(117, 230, 235, 0.62);
+      background: linear-gradient(145deg, rgba(24, 49, 58, 0.92), rgba(11, 20, 25, 0.98));
+      box-shadow: 0 0 14px rgba(117, 230, 235, 0.08);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .awaken-gallery-page .illustration-card:hover,
+    .awaken-gallery-page .illustration-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #9debf0;
+      box-shadow: 0 0 18px rgba(117, 230, 235, 0.2);
+    }
+
+    .awaken-gallery-page .illustration-card:focus-visible {
+      outline: 3px solid #9debf0;
+      outline-offset: 4px;
+    }
+
+    .awaken-gallery-page .illustration-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .awaken-gallery-page .illustration-card-featured,
+    .awaken-gallery-page .illustration-card:nth-child(2),
+    .awaken-gallery-page .illustration-card:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+
+    @keyframes illustration-scan {
+      0%, 100% { transform: translateY(0); opacity: 0.25; }
+      50% { transform: translateY(4rem); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .awaken-gallery-page .illustration-gallery {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .awaken-gallery-page .illustration-card,
+      .awaken-gallery-page .illustration-card-featured,
+      .awaken-gallery-page .illustration-card:nth-child(2),
+      .awaken-gallery-page .illustration-card:nth-child(5) {
+        grid-column: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .illustration-transition::after {
+        animation: none;
+      }
+
+      .illustration-explore-button,
+      .awaken-gallery-page .illustration-card {
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
   <script src="music.js" defer></script>
   <script src="awaken-gallery.js" defer></script>
@@ -100,7 +245,10 @@
       <p>We began by questioning whether consciousness allows us to control our lives through deliberate planning. As our arguments developed, we explored memory, narration, reflexivity, and the ways our commitments connect our past and present selves. We came to recognize that consciousness does not give us complete control over what we experience or desire. Instead, reflection allows us to reconsider our commitments, respond to unexpected changes, and take responsibility for what we choose to pursue.</p>
       <p>Our journey suggests that <strong>being ourselves does not require remaining unchanged</strong>. The self continues through the commitments we make, reconsider, and carry forward. The following illustrations bring these ideas together, offering different visual interpretations of consciousness and the changing self.</p>
     </section>
-    <section class="illustration-gallery" aria-label="Project illustrations">
+    <div class="illustration-transition">
+      <a class="illustration-explore-button" href="#illustration-gallery">EXPLORE THE ILLUSTRATIONS ↓</a>
+    </div>
+    <section class="illustration-gallery" id="illustration-gallery" aria-label="Project illustrations">
       <a class="illustration-card illustration-card-featured" href="images/5_-_Yen_Ta" aria-label="Open illustration 1 in fullscreen">
         <img src="images/5_-_Yen_Ta" alt="Illustration 1" loading="eager">
       </a>
