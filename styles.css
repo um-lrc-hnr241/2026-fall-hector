@@ -2531,3 +2531,21 @@ body.archive-page::before {
 .archive-page main > section[aria-labelledby="members-heading"] .member-list {
   margin-top: 0.75rem;
 }
+
+.dedication-link {
+  margin: 0 0 1.5rem;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.dedication-link a {
+  color: var(--muted);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+}
+
+.dedication-link a:hover,
+.dedication-link a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
