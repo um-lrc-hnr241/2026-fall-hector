@@ -1,4 +1,28 @@
 (() => {
+  const titleWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const titleNodes = [];
+  let titleNode;
+  while ((titleNode = titleWalker.nextNode())) {
+    if (!titleNode.parentElement.closest("em, i, cite, script, style, textarea")) titleNodes.push(titleNode);
+  }
+  titleNodes.forEach((node) => {
+    const titlePattern = /(The Practices of the Self|Paradise Lost)/gi;
+    if (!titlePattern.test(node.nodeValue)) return;
+    titlePattern.lastIndex = 0;
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    node.nodeValue.replace(titlePattern, (match, _title, offset) => {
+      fragment.append(node.ownerDocument.createTextNode(node.nodeValue.slice(lastIndex, offset)));
+      const emphasis = node.ownerDocument.createElement("em");
+      emphasis.textContent = match;
+      fragment.append(emphasis);
+      lastIndex = offset + match.length;
+      return match;
+    });
+    fragment.append(node.ownerDocument.createTextNode(node.nodeValue.slice(lastIndex)));
+    node.replaceWith(fragment);
+  });
+
   const storageKey = "hector-westworld-music";
   let saved = {};
   try {
